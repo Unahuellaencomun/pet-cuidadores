@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { fetchCuidadores } from './services/cuidadoresService';
 import { priorizarCuidadores } from './services/priorizacionService';
 import TablaCuidadores from './components/TablaCuidadores';
-import ModalRegistro from './components/ModalRegistro';
+// REGISTRO_FASE2: import ModalRegistro from './components/ModalRegistro';
 import './App.css';
 
 const DISPONIBILIDAD_OPCIONES = [
@@ -24,10 +24,10 @@ export default function App() {
   const [tamaño,        setTamaño]        = useState('');
   const [actividad,     setActividad]     = useState('');
 
-  const [cargando,      setCargando]      = useState(false);
-  const [error,         setError]         = useState(null);
-  const [consultado,    setConsultado]    = useState(false);
-  const [mostrarModal,  setMostrarModal]  = useState(false);
+  const [cargando,   setCargando]   = useState(false);
+  const [error,      setError]      = useState(null);
+  const [consultado, setConsultado] = useState(false);
+  // REGISTRO_FASE2: const [mostrarModal, setMostrarModal] = useState(false);
 
   const aplicarFiltros = (lista, fCiudad, fDisp, fTamaño, fActividad) => {
     return lista.filter((c) => {
@@ -74,14 +74,15 @@ export default function App() {
     if (consultado) setCuidadoresFiltrados(todosLosCuidadores);
   };
 
-  const handleRegistrado = (nuevo) => {
-    const lista = [...todosLosCuidadores, nuevo];
-    setTodosLosCuidadores(lista);
-    setCuidadoresFiltrados(
-      priorizarCuidadores(aplicarFiltros(lista, ciudad, disponibilidad, tamaño, actividad), { ciudad, disponibilidad, tamaño, actividad })
-    );
-    setConsultado(true);
-  };
+  // REGISTRO_FASE2: handleRegistrado — agregar nuevo cuidador al estado local
+  // const handleRegistrado = (nuevo) => {
+  //   const lista = [...todosLosCuidadores, nuevo];
+  //   setTodosLosCuidadores(lista);
+  //   setCuidadoresFiltrados(
+  //     priorizarCuidadores(aplicarFiltros(lista, ciudad, disponibilidad, tamaño, actividad), { ciudad, disponibilidad, tamaño, actividad })
+  //   );
+  //   setConsultado(true);
+  // };
 
   const count      = cuidadoresFiltrados.length;
   const hayFiltros = ciudad.trim() || disponibilidad || tamaño || actividad;
@@ -106,9 +107,7 @@ export default function App() {
             <button className="btn-hero-primary" onClick={handleConsultar} disabled={cargando}>
               {cargando ? <><span className="spinner"/> Buscando...</> : '🔍 Buscar cuidador →'}
             </button>
-            <button className="btn-hero-secondary" onClick={() => setMostrarModal(true)}>
-              ✚ Registrarme como cuidador
-            </button>
+            {/* REGISTRO_FASE2: <button className="btn-hero-secondary" onClick={() => setMostrarModal(true)}>✚ Registrarme como cuidador</button> */}
           </div>
 
           <div className="hero-stats">
@@ -195,7 +194,7 @@ export default function App() {
               {cargando ? <><span className="spinner"/> Buscando...</> : '🐶 Buscar cuidadores'}
             </button>
             {hayFiltros && <button className="btn-limpiar-todo" onClick={handleLimpiar}>✕ Limpiar filtros</button>}
-            <button className="btn-registrar-header" onClick={() => setMostrarModal(true)}>✚ Registrarme</button>
+            {/* REGISTRO_FASE2: <button className="btn-registrar-header" onClick={() => setMostrarModal(true)}>✚ Registrarme</button> */}
           </div>
 
           {consultado && (
@@ -217,20 +216,24 @@ export default function App() {
           <div className="estado-inicial">
             <span className="estado-inicial-icon">🦮</span>
             <p>Usa los filtros y presiona <strong>Buscar cuidadores</strong>, o deja todo vacío para ver todos.</p>
+            {/* REGISTRO_FASE2: enlace a registro
             <p className="estado-inicial-registro">
               ¿Quieres cuidar mascotas?{' '}
               <button className="link-registro" onClick={() => setMostrarModal(true)}>Regístrate aquí</button>
             </p>
+            */}
           </div>
         )}
       </main>
 
+      {/* REGISTRO_FASE2: modal de registro
       {mostrarModal && (
         <ModalRegistro
           onClose={() => setMostrarModal(false)}
           onRegistrado={(nuevo) => { handleRegistrado(nuevo); setMostrarModal(false); }}
         />
       )}
+      */}
     </div>
   );
 }
